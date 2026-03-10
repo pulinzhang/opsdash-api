@@ -57,7 +57,11 @@ router.get(
       const skip = (page - 1) * limit;
 
       const [users, total] = await Promise.all([
-        User.find().select('-password -refreshToken').skip(skip).limit(limit),
+        User.find()
+          .select('-password -refreshToken')
+          .sort({ createdAt: -1 })
+          .skip(skip)
+          .limit(limit),
         User.countDocuments(),
       ]);
 

@@ -59,6 +59,7 @@ router.get(
         Incident.find(queryFilter)
           .populate('shift')
           .populate('reportedBy')
+          .sort({ createdAt: -1 })
           .skip(skip)
           .limit(limit),
         Incident.countDocuments(queryFilter),

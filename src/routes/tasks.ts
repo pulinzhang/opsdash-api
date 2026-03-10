@@ -59,6 +59,7 @@ router.get(
         Task.find(queryFilter)
           .populate('assignee')
           .populate('shift')
+          .sort({ createdAt: -1 })
           .skip(skip)
           .limit(limit),
         Task.countDocuments(queryFilter),

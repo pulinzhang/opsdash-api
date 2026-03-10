@@ -56,7 +56,11 @@ router.get(
           : { createdBy: userId };
 
       const [shifts, total] = await Promise.all([
-        Shift.find(queryFilter).populate('owner').skip(skip).limit(limit),
+        Shift.find(queryFilter)
+          .populate('owner')
+          .sort({ createdAt: -1 })
+          .skip(skip)
+          .limit(limit),
         Shift.countDocuments(queryFilter),
       ]);
 

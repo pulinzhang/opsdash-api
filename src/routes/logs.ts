@@ -59,6 +59,7 @@ router.get(
         Log.find(queryFilter)
           .populate('shift')
           .populate('createdBy')
+          .sort({ createdAt: -1 })
           .skip(skip)
           .limit(limit),
         Log.countDocuments(queryFilter),

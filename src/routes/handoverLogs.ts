@@ -65,6 +65,7 @@ router.get(
           .populate('shift')
           .populate('fromUser')
           .populate('toUser')
+          .sort({ createdAt: -1 })
           .skip(skip)
           .limit(limit),
         HandoverLog.countDocuments(queryFilter),
